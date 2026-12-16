@@ -1,0 +1,26 @@
+---
+title: Diagrama de atividades — sessão de uso do armário
+---
+flowchart TD
+    A([Início: armário trancado]) --> B[Usuário aproxima cartão]
+    B --> C{UID autorizado?}
+    C -- Não --> D[Registrar ACCESS_DENIED com UID] --> A
+    C -- Sim --> E[Destravar servo e iniciar sessão]
+    E --> F{Porta aberta em até 30 s?}
+    F -- Não --> G[Registrar ACCESS_EXPIRED e travar] --> A
+    F -- Sim --> H[Salvar estado inicial das posições]
+    H --> I[Usuário retira e/ou devolve ferramentas]
+    I --> J{Porta aberta > 60 s?}
+    J -- Sim --> K[Buzzer toca e registra DOOR_TIMEOUT] --> L
+    J -- Não --> L{Porta fechada?}
+    L -- Não --> I
+    L -- Sim --> M[Comparar estado inicial × final de cada posição]
+    M --> N{Mudou?}
+    N -- "presente → ausente" --> O[TOOL_REMOVED: abre empréstimo]
+    N -- "ausente → presente" --> P[TOOL_RETURNED: fecha empréstimo]
+    N -- "sem mudança" --> Q[Nenhum evento]
+    O --> R[Registrar DOOR_CLOSED, travar e encerrar sessão]
+    P --> R
+    Q --> R
+    R --> S[Eventos enviados à API pela fila]
+    S --> A

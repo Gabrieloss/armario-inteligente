@@ -1,0 +1,28 @@
+---
+title: Diagrama de implantação
+---
+flowchart LR
+    subgraph N1["«dispositivo» ESP32 DOIT DevKit V1"]
+        A1["«artefato» firmware.bin<br/>(Arduino IDE, C++)"]
+    end
+
+    subgraph N2["«dispositivo» Roteador Wi-Fi<br/>rede local 2,4 GHz"]
+    end
+
+    subgraph N3["«dispositivo» Computador servidor (IP fixo na rede)"]
+        subgraph EX["«ambiente» Python 3.10+"]
+            A2["«artefato» Uvicorn<br/>0.0.0.0:8000"]
+            A3["«artefato» main.py + services.py<br/>(FastAPI)"]
+            A4["«artefato» armario.db (SQLite)"]
+            A5["«artefato» static/ (dashboard)"]
+        end
+    end
+
+    subgraph N4["«dispositivo» Navegador<br/>(mesmo PC ou outro na rede)"]
+    end
+
+    N1 -- "802.11 / HTTP :8000" --> N2
+    N2 -- "HTTP :8000" --> N3
+    N4 -- "HTTP :8000" --> N2
+    A2 --> A3 --> A4
+    A2 --> A5

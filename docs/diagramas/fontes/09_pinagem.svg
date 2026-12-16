@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960" width="1400" height="960"><defs><marker id="a141311" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141311"/></marker><marker id="a5E584F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5E584F"/></marker><marker id="aA8461A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A8461A"/></marker><marker id="a7A7266" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A7266"/></marker><marker id="aA8461A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A8461A"/></marker><marker id="aC9C1B3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C9C1B3"/></marker></defs><rect width="1400" height="960" fill="#fff"/><rect x="560" y="30" width="280" height="900" rx="2" fill="#141311" stroke="#141311" stroke-width="2"/>
+<text x="648" y="690.0" font-family="Inter" font-size="34" fill="#fff" font-weight="700" text-anchor="middle">ESP32</text>
+<text x="648" y="720" font-family="Inter" font-size="18" fill="#C9C1B3" font-weight="400" text-anchor="middle">DOIT DevKit V1</text>
+<text x="648" y="762.0" font-family="Inter" font-size="15" fill="#C9C1B3" font-weight="400" text-anchor="middle">GPIO 2:</text>
+<text x="648" y="781.5" font-family="Inter" font-size="15" fill="#C9C1B3" font-weight="400" text-anchor="middle">LED da placa</text>
+<text x="648" y="801.0" font-family="Inter" font-size="15" fill="#C9C1B3" font-weight="400" text-anchor="middle">(status do Wi-Fi)</text>
+<rect x="40" y="40" width="330" height="262" rx="2" fill="#fff" stroke="#141311" stroke-width="2"/>
+<text x="56" y="177.0" font-family="Inter" font-size="19" fill="#141311" font-weight="700" text-anchor="start">RFID RC522</text>
+<text x="358" y="69.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">SDA</text>
+<path d="M370 63.0H560" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="572" y="69.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="start">GPIO 5</text>
+<text x="358" y="105.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">SCK</text>
+<path d="M370 99.0H560" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="572" y="105.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="start">GPIO 18</text>
+<text x="358" y="141.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">MOSI</text>
+<path d="M370 135.0H560" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="572" y="141.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="start">GPIO 23</text>
+<text x="358" y="177.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">MISO</text>
+<path d="M370 171.0H560" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="572" y="177.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="start">GPIO 19</text>
+<text x="358" y="213.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">RST</text>
+<path d="M370 207.0H560" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="572" y="213.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="start">GPIO 22</text>
+<text x="358" y="249.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">3.3V</text>
+<path d="M370 243.0H396" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="396" y="231.0" width="62" height="24" rx="2" fill="#fff" stroke="#A8461A" stroke-width="1.5"/>
+<text x="427.0" y="249.0" font-family="Inter" font-size="15" fill="#A8461A" font-weight="700" text-anchor="middle">3V3</text>
+<text x="358" y="285.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">GND</text>
+<path d="M370 279.0H396" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="396" y="267.0" width="62" height="24" rx="2" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+<text x="427.0" y="285.0" font-family="Inter" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">GND</text>
+<rect x="40" y="328" width="330" height="118" rx="2" fill="#fff" stroke="#5E584F" stroke-width="2"/>
+<text x="56" y="393.0" font-family="Inter" font-size="19" fill="#5E584F" font-weight="700" text-anchor="start">Hall KY-024</text>
+<text x="358" y="357.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">D0</text>
+<path d="M370 351.0H560" fill="none" stroke="#5E584F" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="572" y="357.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="start">GPIO 27</text>
+<text x="358" y="393.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">+</text>
+<path d="M370 387.0H396" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="396" y="375.0" width="62" height="24" rx="2" fill="#fff" stroke="#A8461A" stroke-width="1.5"/>
+<text x="427.0" y="393.0" font-family="Inter" font-size="15" fill="#A8461A" font-weight="700" text-anchor="middle">3V3</text>
+<text x="358" y="429.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">G</text>
+<path d="M370 423.0H396" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="396" y="411.0" width="62" height="24" rx="2" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+<text x="427.0" y="429.0" font-family="Inter" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">GND</text>
+<rect x="40" y="472" width="330" height="82" rx="2" fill="#fff" stroke="#A8461A" stroke-width="2"/>
+<text x="56" y="519.0" font-family="Inter" font-size="19" fill="#A8461A" font-weight="700" text-anchor="start">Buzzer ativo</text>
+<text x="358" y="501.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">+</text>
+<path d="M370 495.0H560" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="572" y="501.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="start">GPIO 4</text>
+<text x="358" y="537.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">−</text>
+<path d="M370 531.0H396" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="396" y="519.0" width="62" height="24" rx="2" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+<text x="427.0" y="537.0" font-family="Inter" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">GND</text>
+<rect x="40" y="580" width="330" height="118" rx="2" fill="#fff" stroke="#A8461A" stroke-width="2"/>
+<text x="56" y="645.0" font-family="Inter" font-size="19" fill="#A8461A" font-weight="700" text-anchor="start">Servo SG90</text>
+<text x="358" y="609.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">laranja</text>
+<path d="M370 603.0H560" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="572" y="609.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="start">GPIO 14</text>
+<text x="358" y="645.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">vermelho</text>
+<path d="M370 639.0H396" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="396" y="627.0" width="62" height="24" rx="2" fill="#fff" stroke="#A8461A" stroke-width="1.5"/>
+<text x="427.0" y="645.0" font-family="Inter" font-size="15" fill="#A8461A" font-weight="700" text-anchor="middle">5V*</text>
+<text x="358" y="681.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">marrom</text>
+<path d="M370 675.0H396" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="396" y="663.0" width="62" height="24" rx="2" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+<text x="427.0" y="681.0" font-family="Inter" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">GND</text>
+<rect x="1030" y="40" width="330" height="154" rx="2" fill="#fff" stroke="#141311" stroke-width="2"/>
+<text x="1344" y="112.0" font-family="Inter" font-size="19" fill="#141311" font-weight="700" text-anchor="end">HC-SR04 S1</text>
+<text x="1344" y="135.0" font-family="Inter" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">(cima esq.)</text>
+<text x="1042" y="69.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">TRIG</text>
+<path d="M840 63.0H1030" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="828" y="69.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 33</text>
+<text x="1042" y="105.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">ECHO</text>
+<path d="M840 99.0H1030" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="828" y="105.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 34</text>
+<text x="1042" y="141.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">VCC</text>
+<path d="M1030 135.0H1004" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="942" y="123.0" width="62" height="24" rx="2" fill="#fff" stroke="#A8461A" stroke-width="1.5"/>
+<text x="973.0" y="141.0" font-family="Inter" font-size="15" fill="#A8461A" font-weight="700" text-anchor="middle">3V3</text>
+<text x="1042" y="177.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">GND</text>
+<path d="M1030 171.0H1004" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="942" y="159.0" width="62" height="24" rx="2" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+<text x="973.0" y="177.0" font-family="Inter" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">GND</text>
+<rect x="1030" y="210" width="330" height="154" rx="2" fill="#fff" stroke="#141311" stroke-width="2"/>
+<text x="1344" y="282.0" font-family="Inter" font-size="19" fill="#141311" font-weight="700" text-anchor="end">HC-SR04 S2</text>
+<text x="1344" y="305.0" font-family="Inter" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">(cima dir.)</text>
+<text x="1042" y="239.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">TRIG</text>
+<path d="M840 233.0H1030" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="828" y="239.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 32</text>
+<text x="1042" y="275.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">ECHO</text>
+<path d="M840 269.0H1030" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="828" y="275.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 35</text>
+<text x="1042" y="311.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">VCC</text>
+<path d="M1030 305.0H1004" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="942" y="293.0" width="62" height="24" rx="2" fill="#fff" stroke="#A8461A" stroke-width="1.5"/>
+<text x="973.0" y="311.0" font-family="Inter" font-size="15" fill="#A8461A" font-weight="700" text-anchor="middle">3V3</text>
+<text x="1042" y="347.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">GND</text>
+<path d="M1030 341.0H1004" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="942" y="329.0" width="62" height="24" rx="2" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+<text x="973.0" y="347.0" font-family="Inter" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">GND</text>
+<rect x="1030" y="380" width="330" height="154" rx="2" fill="#fff" stroke="#141311" stroke-width="2"/>
+<text x="1344" y="452.0" font-family="Inter" font-size="19" fill="#141311" font-weight="700" text-anchor="end">HC-SR04 S3</text>
+<text x="1344" y="475.0" font-family="Inter" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">(baixo esq.)</text>
+<text x="1042" y="409.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">TRIG</text>
+<path d="M840 403.0H1030" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="828" y="409.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 25</text>
+<text x="1042" y="445.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">ECHO</text>
+<path d="M840 439.0H1030" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="828" y="445.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 36 (VP)</text>
+<text x="1042" y="481.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">VCC</text>
+<path d="M1030 475.0H1004" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="942" y="463.0" width="62" height="24" rx="2" fill="#fff" stroke="#A8461A" stroke-width="1.5"/>
+<text x="973.0" y="481.0" font-family="Inter" font-size="15" fill="#A8461A" font-weight="700" text-anchor="middle">3V3</text>
+<text x="1042" y="517.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">GND</text>
+<path d="M1030 511.0H1004" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="942" y="499.0" width="62" height="24" rx="2" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+<text x="973.0" y="517.0" font-family="Inter" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">GND</text>
+<rect x="1030" y="550" width="330" height="154" rx="2" fill="#fff" stroke="#141311" stroke-width="2"/>
+<text x="1344" y="622.0" font-family="Inter" font-size="19" fill="#141311" font-weight="700" text-anchor="end">HC-SR04 S4</text>
+<text x="1344" y="645.0" font-family="Inter" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">(baixo dir.)</text>
+<text x="1042" y="579.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">TRIG</text>
+<path d="M840 573.0H1030" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="828" y="579.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 26</text>
+<text x="1042" y="615.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">ECHO</text>
+<path d="M840 609.0H1030" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="828" y="615.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 39 (VN)</text>
+<text x="1042" y="651.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">VCC</text>
+<path d="M1030 645.0H1004" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="942" y="633.0" width="62" height="24" rx="2" fill="#fff" stroke="#A8461A" stroke-width="1.5"/>
+<text x="973.0" y="651.0" font-family="Inter" font-size="15" fill="#A8461A" font-weight="700" text-anchor="middle">3V3</text>
+<text x="1042" y="687.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">GND</text>
+<path d="M1030 681.0H1004" fill="none" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="942" y="669.0" width="62" height="24" rx="2" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+<text x="973.0" y="687.0" font-family="Inter" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">GND</text>
+<rect x="1030" y="720" width="330" height="154" rx="2" fill="#fff" stroke="#5E584F" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1344" y="781.0" font-family="Inter" font-size="19" fill="#5E584F" font-weight="700" text-anchor="end">4 LEDs</text>
+<text x="1344" y="804.0" font-family="Inter" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">220 Ω em série</text>
+<text x="1344" y="827.0" font-family="Inter" font-size="16" fill="#4A453D" font-weight="400" text-anchor="end">(opcional)</text>
+<text x="1042" y="749.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">LED 1</text>
+<path d="M840 743.0H1030" fill="none" stroke="#5E584F" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="828" y="749.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 16</text>
+<text x="1042" y="785.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">LED 2</text>
+<path d="M840 779.0H1030" fill="none" stroke="#5E584F" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="828" y="785.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 17</text>
+<text x="1042" y="821.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">LED 3</text>
+<path d="M840 815.0H1030" fill="none" stroke="#5E584F" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="828" y="821.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 21</text>
+<text x="1042" y="857.0" font-family="DejaVu Sans Mono" font-size="16" fill="#4A453D" font-weight="400" text-anchor="start">LED 4</text>
+<path d="M840 851.0H1030" fill="none" stroke="#5E584F" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="828" y="857.0" font-family="DejaVu Sans Mono" font-size="15" fill="#fff" font-weight="400" text-anchor="end">GPIO 13</text>
+<text x="40" y="760.0" font-family="Inter" font-size="16.5" fill="#0F172A" font-weight="700" text-anchor="start">Alimentação</text>
+<text x="40" y="784.75" font-family="Inter" font-size="16.5" fill="#0F172A" font-weight="400" text-anchor="start">3V3 e GND: pinos do ESP32 nas barras da protoboard.</text>
+<text x="40" y="809.5" font-family="Inter" font-size="16.5" fill="#0F172A" font-weight="400" text-anchor="start">5V*: fonte externa de 5 V, só para o servo.</text>
+<text x="40" y="834.25" font-family="Inter" font-size="16.5" fill="#0F172A" font-weight="400" text-anchor="start">O GND da fonte é ligado ao GND do ESP32.</text>
+<text x="40" y="859.0" font-family="Inter" font-size="16.5" fill="#0F172A" font-weight="400" text-anchor="start">HC-SR04 em 3V3: ECHO vai direto ao pino.</text></svg>

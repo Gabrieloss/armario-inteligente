@@ -1,0 +1,180 @@
+/* ===== Armário Inteligente — tema do dashboard (sem fontes/CDN externos: funciona offline) ===== */
+:root {
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --line: #e2e8f0;
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --brand: #1e3a5f;
+  --brand-2: #2563eb;
+  --ok: #16a34a;
+  --ok-bg: #dcfce7;
+  --out: #ea580c;
+  --out-bg: #ffedd5;
+  --bad: #dc2626;
+  --bad-bg: #fee2e2;
+  --warn: #ca8a04;
+  --warn-bg: #fef9c3;
+  --info: #2563eb;
+  --info-bg: #dbeafe;
+  --mute-bg: #f1f5f9;
+  --wood: #c8a27a;
+  --wood-dark: #8b6b4a;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.mono, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+code { color: var(--brand); background: var(--mute-bg); padding: 1px 5px; border-radius: 4px; }
+
+/* ---------- cabeçalho ---------- */
+.app-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: linear-gradient(90deg, var(--brand), #24507f); color: #fff; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(255,255,255,.15); display: grid; place-items: center; font-size: 22px; }
+.brand-title { font-size: 1.2rem; font-weight: 700; letter-spacing: .2px; }
+.brand-sub { font-size: .8rem; opacity: .75; }
+.header-right { display: flex; align-items: center; gap: 14px; }
+.clock { font-variant-numeric: tabular-nums; opacity: .85; font-size: .9rem; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.pill .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.pill-on { background: var(--ok-bg); color: var(--ok); }
+.pill-on .dot { animation: pulse 1.6s infinite; }
+.pill-off { background: var(--bad-bg); color: var(--bad); }
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+
+/* ---------- abas ---------- */
+.app-tabs { background: var(--panel); border-bottom: 1px solid var(--line); padding: 0 16px; }
+.app-tabs .nav { gap: 4px; }
+.app-tabs .nav-link { border: 0; background: none; color: var(--ink-2); font-weight: 600; padding: 12px 14px; border-bottom: 3px solid transparent; border-radius: 0; }
+.app-tabs .nav-link:hover { color: var(--ink); }
+.app-tabs .nav-link.active { color: var(--brand-2); border-bottom-color: var(--brand-2); }
+.tab-count { background: var(--bad); color: #fff; border-radius: 999px; font-size: .7rem; padding: 1px 7px; margin-left: 4px; }
+.app-main { padding: 20px 24px 40px; }
+
+/* ---------- painéis ---------- */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.panel h2 { font-size: 1.05rem; font-weight: 700; margin: 0; }
+.panel h3 { font-size: .95rem; font-weight: 700; margin-bottom: 10px; }
+.hint { font-size: .85rem; color: var(--ink-2); background: var(--mute-bg); border-radius: 8px; padding: 8px 12px; }
+.tag-old { font-size: .7rem; background: var(--mute-bg); color: var(--ink-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+
+.app-table th { font-size: .75rem; text-transform: uppercase; letter-spacing: .4px; color: var(--ink-2); font-weight: 600; border-bottom: 1px solid var(--line); }
+.app-table td { font-size: .88rem; vertical-align: middle; }
+.app-table td, .app-table th { white-space: nowrap; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters .form-select { width: auto; min-width: 180px; }
+
+/* ---------- máquina de estados ---------- */
+.fsm { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 18px; flex-wrap: wrap; }
+.fsm-step { padding: 8px 14px; border-radius: 10px; border: 2px solid var(--line); color: var(--ink-2); font-weight: 600; font-size: .9rem; background: var(--mute-bg); transition: all .25s; }
+.fsm-ico { margin-right: 6px; }
+.fsm-step.active { border-color: var(--brand-2); background: var(--info-bg); color: var(--brand-2); box-shadow: 0 0 0 4px rgba(37,99,235,.12); }
+.fsm-step.active.alarm { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); animation: pulse 1s infinite; }
+.fsm-arrow { color: #94a3b8; font-weight: 700; }
+.fsm.offline { opacity: .45; filter: grayscale(1); }
+
+/* ---------- desenho do armário ---------- */
+.cabinet-wrap { display: flex; justify-content: center; padding: 6px 0 10px; perspective: 1200px; }
+.cabinet { position: relative; width: min(100%, 520px); aspect-ratio: 3 / 2.3; background: var(--wood); border: 10px solid var(--wood-dark); border-radius: 10px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08), 0 10px 25px rgba(15,23,42,.15); }
+.cabinet-inner { position: absolute; inset: 10px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; }
+.slot { position: relative; background: #fffaf3; border-radius: 8px; border: 3px solid var(--line); padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color .25s, background .25s; overflow: hidden; }
+.slot .slot-pos { font-size: .72rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .5px; }
+.slot .slot-name { font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.slot .slot-status { font-size: .8rem; font-weight: 600; }
+.slot .slot-who { font-size: .75rem; color: var(--ink-2); }
+.slot .sensor { position: absolute; top: 10px; right: 10px; display: flex; align-items: center; gap: 5px; font-size: .68rem; color: var(--ink-2); }
+.slot .sensor i { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
+.slot .sensor i.on { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.slot .sensor i.off { background: var(--out); }
+.slot.ok { border-color: var(--ok); }
+.slot.ok .slot-status { color: var(--ok); }
+.slot.out { border-color: var(--out); background: #fff7ed; border-style: dashed; }
+.slot.out .slot-status { color: var(--out); }
+.slot.warn { border-color: var(--warn); background: var(--warn-bg); }
+.slot.nosensor { opacity: .8; }
+.slot.disabled { border-color: #94a3b8; border-style: dashed; background: repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 8px, #e2e8f0 8px, #e2e8f0 16px); opacity: .85; }
+.slot.disabled .slot-status { color: #475569; }
+.slot .maint { position: absolute; bottom: 8px; right: 10px; font-size: .68rem; background: var(--bad-bg); color: var(--bad); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+
+/* porta: gira sobre a dobradiça da esquerda quando o Hall detecta aberta */
+.cabinet-door { position: absolute; inset: -10px; transform-origin: left center; transition: transform .7s cubic-bezier(.4,.1,.2,1), opacity .7s; transform-style: preserve-3d; z-index: 2; }
+.door-face { position: absolute; inset: 0; background: rgba(120, 90, 60, .28); border: 10px solid var(--wood-dark); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 0; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), inset 0 0 40px rgba(255,255,255,.25); backdrop-filter: blur(.6px); }
+/* porta de vidro com moldura: dá pra ver as posições com ela fechada */
+.door-face::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.28) 0 18%, transparent 18% 32%, rgba(255,255,255,.14) 32% 38%, transparent 38%); border-radius: 2px; pointer-events: none; }
+.door-face::after { content: ""; position: absolute; right: 14px; top: 50%; width: 9px; height: 46px; margin-top: -23px; background: #e5e7eb; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.door-tag { position: absolute; left: 50%; top: -10px; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; background: rgba(15,23,42,.78); color: #fff; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.door-lock { font-size: 1.2rem; }
+.cabinet.unlocked .door-tag { background: rgba(37,99,235,.9); }
+.cabinet.open .cabinet-door { transform: rotateY(-100deg); opacity: .25; pointer-events: none; }
+
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: .78rem; color: var(--ink-2); margin-top: 4px; }
+.lg { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 2px solid; }
+.lg-ok { border-color: var(--ok); }
+.lg-out { border-color: var(--out); border-style: dashed; }
+.lg-warn { border-color: var(--warn); background: var(--warn-bg); }
+.lg-off { border-color: #cbd5e1; }
+.lg-wait { border-color: #2563eb; border-style: dotted; }
+.slot.waiting { border-color: #2563eb; border-style: dotted; background: #f8fafc; }
+.slot.waiting .slot-status { color: #2563eb; }
+.device-line { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.device-line b { color: var(--ink); }
+
+/* ---------- eventos legíveis ---------- */
+.feed { list-style: none; padding: 0; margin: 0; max-height: 560px; overflow-y: auto; }
+.feed li { display: flex; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--line); }
+.feed li.fresh { animation: flash 2s ease-out; }
+@keyframes flash { from { background: var(--info-bg); } to { background: transparent; } }
+.feed .ev-ico { flex: 0 0 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 1.05rem; }
+.feed .ev-text { font-size: .9rem; line-height: 1.3; }
+.feed .ev-title { font-weight: 700; }
+.feed .ev-when { font-size: .75rem; color: var(--ink-2); }
+
+.ev-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.ev-green { background: var(--ok-bg); color: var(--ok); }
+.ev-orange { background: var(--out-bg); color: var(--out); }
+.ev-red { background: var(--bad-bg); color: var(--bad); }
+.ev-amber { background: var(--warn-bg); color: var(--warn); }
+.ev-blue { background: var(--info-bg); color: var(--info); }
+.ev-gray { background: var(--mute-bg); color: var(--ink-2); }
+.occ-types { display: grid; gap: 8px; font-size: .88rem; }
+.occ-types .ev-badge { margin-right: 6px; min-width: 170px; }
+
+/* ---------- toasts de evento novo ---------- */
+.toast-stack { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 1080; }
+.ev-toast { display: flex; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--brand-2); border-radius: 10px; padding: 10px 14px; min-width: 280px; box-shadow: 0 8px 24px rgba(15,23,42,.15); font-size: .9rem; animation: slidein .3s ease-out; }
+.ev-toast.hide { opacity: 0; transform: translateX(20px); transition: all .4s; }
+@keyframes slidein { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+
+/* ---------- indicadores ---------- */
+.kpi-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; height: 100%; }
+.kpi-label { font-size: .78rem; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+.kpi-value { font-size: 1.9rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kpi-card.accent-red .kpi-value { color: var(--bad); }
+.kpi-card.accent-orange .kpi-value { color: var(--out); }
+.kpi-card.accent-blue .kpi-value { color: var(--brand-2); }
+
+/* ---------- manutenção ---------- */
+.maint-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; height: 100%; }
+.maint-card.need { border-color: var(--bad); background: #fffafa; }
+.maint-card .bar-label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--ink-2); margin-top: 8px; }
+.maint-card .progress { height: 8px; }
+
+/* ---------- cadastros ---------- */
+.enroll { border: 2px dashed #bfdbfe; background: #f8fbff; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+.enroll-idle, .enroll-wait { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.enroll.found { border-color: var(--ok); background: var(--ok-bg); }
+.user-form { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.input-flash { animation: inflash 1.5s; }
+@keyframes inflash { 0% { background: var(--ok-bg); box-shadow: 0 0 0 4px rgba(22,163,74,.25); } 100% { background: #fff; } }
+.unknown { margin-top: 14px; }
+.unknown h4 { font-size: .85rem; font-weight: 700; color: var(--ink-2); }
+.unknown-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; font-size: .85rem; }
+
+/* Cabeçalho do armário centralizado e status da porta abaixo do desenho */
+.panel-head-center { flex-direction: column; align-items: center; gap: 2px; }
+.door-status { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 14px auto 6px; width: fit-content; background: #f1f5f9; color: #0f172a; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .88rem; border: 1px solid #e2e8f0; }
+/* Título "Armário Inteligente" no centro do cabeçalho; relógio e status do ESP32 à direita */
+.app-header { position: relative; justify-content: flex-end; min-height: 72px; }
+.app-header .brand { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }
+.app-header .brand-title { font-size: 1.35rem; }

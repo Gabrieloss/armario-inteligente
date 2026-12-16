@@ -1,0 +1,11 @@
+# banco local (criado na primeira execução)
+*.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# cópias locais
+_nao_subir/
+*.bak*

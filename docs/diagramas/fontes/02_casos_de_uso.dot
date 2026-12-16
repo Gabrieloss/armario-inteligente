@@ -1,0 +1,22 @@
+digraph UC {
+  rankdir=LR; fontname="Helvetica"; node[fontname="Helvetica",fontsize=11]; edge[fontname="Helvetica",fontsize=9,arrowhead=none];
+  labelloc=t; label="Diagrama de casos de uso — Armário Inteligente"; fontsize=14;
+  UA[label="👤\nUsuário autorizado",shape=none];
+  UN[label="👤\nUsuário não autorizado",shape=none];
+  AD[label="👤\nAdministrador",shape=none];
+  ESP[label="⚙\nESP32\n(sistema externo)",shape=none];
+  subgraph cluster_s { label="Sistema"; style=rounded; color="#64748b";
+    node[shape=ellipse,style=filled,fillcolor="#eef2ff",color="#6366f1"];
+    UC1[label="Identificar-se por RFID"]; UC2[label="Retirar ferramenta"]; UC3[label="Devolver ferramenta"];
+    UC4[label="Registrar acesso negado"]; UC5[label="Alertar porta aberta"]; UC6[label="Consultar estado atual"];
+    UC7[label="Consultar histórico"]; UC8[label="Visualizar indicadores"]; UC9[label="Gerenciar usuários\ne credenciais"];
+    UC10[label="Configurar limites\nde manutenção"]; UC11[label="Confirmar manutenção"];
+    UC12[label="Enviar eventos\ne heartbeat"]; UC13[label="Sincronizar credenciais"];
+  }
+  UA->UC1; UA->UC2; UA->UC3; UA->UC6; UN->UC1;
+  AD->UC6; AD->UC7; AD->UC8; AD->UC9; AD->UC10; AD->UC11;
+  ESP->UC12; ESP->UC13;
+  edge[style=dashed,arrowhead=vee,constraint=false];
+  UC2->UC1[label="«include»"]; UC3->UC1[label="«include»"];
+  UC4->UC1[label="«extend»"]; UC5->UC2[label="«extend»"];
+}

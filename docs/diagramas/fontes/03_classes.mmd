@@ -1,0 +1,109 @@
+---
+title: Diagrama de classes (backend + firmware)
+---
+classDiagram
+    direction LR
+
+    class User {
+        +int id
+        +str name
+        +str uid
+        +bool authorized
+        +bool is_admin
+        +datetime created_at
+    }
+    class Tool {
+        +int id
+        +str name
+        +int position
+        +int max_loans
+        +int max_minutes_out
+        +bool active
+        +datetime replaced_at
+    }
+    class AccessSession {
+        +int id
+        +int device_session_id
+        +str uid
+        +datetime started_at
+        +datetime ended_at
+        +str status
+    }
+    class Event {
+        +int id
+        +int device_event_id
+        +str type
+        +int device_session_id
+        +str uid
+        +int position
+        +datetime occurred_at
+        +datetime received_at
+    }
+    class Loan {
+        +int id
+        +datetime borrowed_at
+        +datetime returned_at
+        +int borrow_session_id
+        +int return_session_id
+    }
+    class Maintenance {
+        +int id
+        +datetime performed_at
+        +str admin_name
+        +str notes
+    }
+    class DeviceStatus {
+        +datetime last_seen
+        +str state
+        +bool door_open
+        +str sensors
+        +int pending_events
+        +int rssi
+    }
+    class Slot {
+        +int position
+        +bool enabled
+        +str reason
+        +str updated_by
+        +datetime updated_at
+    }
+    class Services {
+        +process_event(EventIn) Event
+        +save_heartbeat(HeartbeatIn)
+        +current_status() dict
+        +metrics() dict
+        +maintenance_status() list
+    }
+    class FastAPIApp {
+        +POST /api/events
+        +POST /api/device/heartbeat
+        +GET /api/device/sync
+        +GET /api/status
+        +GET /api/events, /api/loans
+        +GET /api/metrics
+        +GET|POST /api/maintenance
+        +CRUD /api/users, /api/tools
+        +GET|PATCH /api/slots
+    }
+    class Firmware {
+        -SystemState state
+        -QueueHandle eventQueue
+        -Credential[] credentials
+        +checkRFID()
+        +runStateMachine()
+        +generateEvent(type, position)
+        +networkTask()
+    }
+
+    User "1" -- "0..*" AccessSession : abre
+    User "0..1" -- "0..*" Event : associado
+    Tool "0..1" -- "0..*" Event : envolvida
+    User "1" -- "0..*" Loan : retira (borrower)
+    User "0..1" -- "0..*" Loan : devolve (returner)
+    Tool "1" -- "0..*" Loan : emprestada
+    Tool "1" -- "0..*" Maintenance : recebe
+    FastAPIApp ..> Services : usa
+    Services ..> Event : cria
+    Services ..> Loan : cria/fecha
+    Services ..> AccessSession : cria/fecha
+    Firmware ..> FastAPIApp : HTTP/JSON

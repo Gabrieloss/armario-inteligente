@@ -1,0 +1,42 @@
+---
+title: Sequência — retirada de ferramenta (sessão autorizada)
+---
+sequenceDiagram
+    autonumber
+    actor U as Usuário
+    participant FW as ESP32 (loop)
+    participant Q as Fila de eventos
+    participant NT as ESP32 (tarefa de rede)
+    participant API as API FastAPI
+    participant DB as SQLite
+    participant WEB as Dashboard
+
+    U->>FW: Aproxima cartão RFID
+    FW->>FW: UID está na lista local de credenciais?
+    FW->>FW: Destrava servo, nova sessão (id na NVS)
+    FW->>Q: ACCESS_GRANTED
+    U->>FW: Abre a porta (Hall)
+    FW->>FW: Salva estado inicial das posições (ultrassônicos)
+    FW->>Q: DOOR_OPENED
+    U->>FW: Retira ferramenta e fecha a porta
+    FW->>FW: Compara estado inicial × final
+    FW->>Q: TOOL_REMOVED (posição)
+    FW->>Q: DOOR_CLOSED
+    FW->>FW: Trava servo, encerra sessão
+
+    loop enquanto houver eventos na fila
+        NT->>Q: Lê o primeiro (peek)
+        NT->>API: POST /api/events {event_id, type, session_id, uid, position, age_ms}
+        API->>DB: event_id já existe?
+        alt novo
+            API->>DB: INSERT evento, cria/fecha sessão e empréstimo
+        else repetido
+            API-->>NT: 200 duplicate=true
+        end
+        API-->>NT: 200 OK
+        NT->>Q: Remove da fila
+    end
+
+    WEB->>API: GET /api/status (a cada 2 s)
+    API->>DB: Consulta ferramentas e empréstimos abertos
+    API-->>WEB: Ferramenta RETIRADA por Usuário desde hh:mm

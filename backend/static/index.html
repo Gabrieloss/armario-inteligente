@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Armário Inteligente — Dashboard</title>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css?v=1512d">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <div>
+      <div class="brand-title">Armário Inteligente</div>
+      <div class="brand-sub">Controle de ferramentas · PI5 · UNIPAMPA</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span id="clock" class="clock"></span>
+    <span id="device-pill" class="pill pill-off"><span class="dot"></span><span id="device-pill-text">ESP32 ?</span></span>
+  </div>
+</header>
+
+<nav class="app-tabs">
+  <ul class="nav" role="tablist">
+    <li><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-status">Armário ao vivo</button></li>
+    <li><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-history">Histórico</button></li>
+    <li><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-metrics">Indicadores</button></li>
+    <li><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-maint">Manutenção</button></li>
+    <li><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-occ">Ocorrências <span id="occ-count" class="tab-count d-none"></span></button></li>
+    <li><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-admin">Cadastros</button></li>
+  </ul>
+</nav>
+
+<main class="container-fluid app-main">
+  <div class="tab-content">
+
+    <!-- ===================== ARMÁRIO AO VIVO ===================== -->
+    <section class="tab-pane fade show active" id="tab-status">
+      <div class="row g-4">
+        <div class="col-xl-7">
+          <div class="panel">
+            <div class="panel-head panel-head-center">
+              <h2>Armário</h2>
+              <span class="text-muted small">atualiza a cada 2 s</span>
+            </div>
+
+            <!-- máquina de estados do firmware -->
+            <div class="fsm" id="fsm">
+              <div class="fsm-step" data-state="LOCKED"><span class="fsm-ico">🔒</span>Trancado</div>
+              <div class="fsm-arrow">→</div>
+              <div class="fsm-step" data-state="ACCESS_GRANTED"><span class="fsm-ico">🔓</span>Liberado</div>
+              <div class="fsm-arrow">→</div>
+              <div class="fsm-step" data-state="DOOR_OPEN"><span class="fsm-ico">🚪</span>Porta aberta</div>
+            </div>
+
+            <!-- desenho do armário -->
+            <div class="cabinet-wrap">
+              <div class="cabinet" id="cabinet">
+                <div class="cabinet-inner" id="slots"></div>
+                <div class="cabinet-door" id="door">
+                  <div class="door-face"></div>
+                </div>
+              </div>
+            </div>
+            <div class="door-status"><span class="door-lock" id="door-lock">🔒</span><span id="door-label">Fechada</span></div>
+            <div class="legend">
+              <span><i class="lg lg-ok"></i>Disponível</span>
+              <span><i class="lg lg-out"></i>Retirada</span>
+              <span><i class="lg lg-warn"></i>Sensor diverge do registro</span>
+              <span><i class="lg lg-off"></i>Sensor não conectado</span>
+              <span><i class="lg lg-wait"></i>Aguardando 1ª guarda</span>
+            </div>
+            <div class="device-line" id="device-info">Aguardando dados do dispositivo...</div>
+          </div>
+        </div>
+
+        <div class="col-xl-5">
+          <div class="panel h-100">
+            <div class="panel-head"><h2>Últimos eventos</h2></div>
+            <ul class="feed" id="recent-events"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HISTÓRICO ===================== -->
+    <section class="tab-pane fade" id="tab-history">
+      <div class="panel">
+        <div class="filters">
+          <select id="f-user" class="form-select form-select-sm"><option value="">Todos os usuários</option></select>
+          <select id="f-tool" class="form-select form-select-sm"><option value="">Todas as ferramentas</option></select>
+          <select id="f-type" class="form-select form-select-sm"><option value="">Todos os eventos</option></select>
+          <button class="btn btn-sm btn-primary" onclick="loadHistory()">Filtrar</button>
+        </div>
+        <p class="hint">O histórico guarda a <b>ferramenta</b> (não a posição). Ferramentas trocadas continuam aparecendo com o próprio nome, marcadas como <span class="tag-old">substituída</span>.</p>
+        <h3>Empréstimos</h3>
+        <div class="table-responsive"><table class="table table-sm app-table">
+          <thead><tr><th>Ferramenta</th><th>Retirado por</th><th>Retirada</th><th>Devolvido por</th><th>Devolução</th><th>Duração</th></tr></thead>
+          <tbody id="loans-table"></tbody>
+        </table></div>
+        <h3 class="mt-4">Eventos</h3>
+        <div class="table-responsive"><table class="table table-sm app-table">
+          <thead><tr><th>Quando</th><th>Evento</th><th>Usuário</th><th>Cartão (UID)</th><th>Ferramenta</th><th>Sessão</th></tr></thead>
+          <tbody id="events-table"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ===================== INDICADORES ===================== -->
+    <section class="tab-pane fade" id="tab-metrics">
+      <div class="row g-3 mb-3" id="kpis"></div>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="panel"><h3>Empréstimos por ferramenta</h3><canvas id="ch-tool"></canvas></div></div>
+        <div class="col-md-6"><div class="panel"><h3>Empréstimos por usuário</h3><canvas id="ch-user"></canvas></div></div>
+        <div class="col-md-6"><div class="panel"><h3>Tempo acumulado fora (min)</h3><canvas id="ch-minutes"></canvas></div></div>
+        <div class="col-md-6"><div class="panel"><h3>Empréstimos nos últimos 7 dias</h3><canvas id="ch-days"></canvas></div></div>
+      </div>
+      <div class="panel mt-3">
+        <h3>Empréstimos prolongados <small class="text-muted" id="prolonged-th"></small></h3>
+        <div class="table-responsive"><table class="table table-sm app-table">
+          <thead><tr><th>Ferramenta</th><th>Retirado por</th><th>Desde</th><th>Minutos</th></tr></thead>
+          <tbody id="prolonged-table"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ===================== MANUTENÇÃO ===================== -->
+    <section class="tab-pane fade" id="tab-maint">
+      <div class="panel">
+        <p class="hint">Cada ferramenta pode ter limite de empréstimos e/ou de minutos fora do armário. Ao atingir um limite, aparece "Manutenção necessária". Confirmar a manutenção inicia um novo ciclo de contagem, sem apagar o histórico. O tempo fora é uma aproximação de uso, não o tempo real de funcionamento.</p>
+        <div class="row g-3" id="maint-cards"></div>
+      </div>
+    </section>
+
+    <!-- ===================== OCORRÊNCIAS ===================== -->
+    <section class="tab-pane fade" id="tab-occ">
+      <div class="panel">
+        <p class="hint">Ocorrências são os eventos <b>fora do uso normal</b>, que pedem atenção do responsável (RF08):</p>
+        <div class="occ-types">
+          <div><span class="ev-badge ev-red">⛔ Acesso negado</span> cartão não cadastrado ou desautorizado tentou abrir. O UID fica gravado.</div>
+          <div><span class="ev-badge ev-red">⏰ Porta aberta demais</span> a porta ficou aberta além do limite (60 s); os LEDs piscam e o buzzer apita no armário.</div>
+          <div><span class="ev-badge ev-amber">⌛ Liberação expirou</span> o acesso foi liberado, mas a porta não foi aberta em 30 s e o armário retrancou.</div>
+          <div><span class="ev-badge ev-amber">🚫 Slot desativado</span> / <span class="ev-badge ev-green">✅ Slot reativado</span> um administrador desligou ou religou a leitura de uma posição pelo painel (ex.: sensor com defeito).</div>
+        </div>
+        <div class="table-responsive mt-3"><table class="table table-sm app-table">
+          <thead><tr><th>Quando</th><th>Ocorrência</th><th>Cartão (UID)</th><th>Usuário</th><th>Sessão</th></tr></thead>
+          <tbody id="occ-table"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ===================== CADASTROS ===================== -->
+    <section class="tab-pane fade" id="tab-admin">
+      <div class="row g-4">
+        <!-- usuários -->
+        <div class="col-xl-6">
+          <div class="panel">
+            <div class="panel-head"><h2>Usuários</h2></div>
+
+            <div class="enroll" id="enroll-box">
+              <div class="enroll-idle" id="enroll-idle">
+                <button class="btn btn-primary" onclick="startEnroll()">📡 Ler cartão no armário</button>
+                <span class="small text-muted">Clique e aproxime o cartão novo do leitor. O UID preenche sozinho.</span>
+              </div>
+              <div class="enroll-wait d-none" id="enroll-wait">
+                <div class="spinner-border spinner-border-sm text-primary"></div>
+                <span>Aproxime o cartão do leitor… <span class="text-muted small" id="enroll-timer"></span></span>
+                <button class="btn btn-sm btn-outline-secondary ms-auto" onclick="stopEnroll()">Cancelar</button>
+              </div>
+            </div>
+
+            <form class="user-form" onsubmit="saveUser(event)">
+              <input type="hidden" id="u-id">
+              <div class="row g-2">
+                <div class="col-sm-5"><label class="form-label small">Nome</label><input id="u-name" class="form-control form-control-sm" required></div>
+                <div class="col-sm-4"><label class="form-label small">Cartão (UID)</label><input id="u-uid" class="form-control form-control-sm mono" placeholder="lido pelo leitor" required></div>
+                <div class="col-sm-3 d-flex align-items-end"><div class="form-check form-switch mb-1"><input id="u-auth" type="checkbox" class="form-check-input" checked><label class="form-check-label small" for="u-auth">Autorizado</label></div></div>
+              </div>
+              <div class="mt-2 d-flex gap-2">
+                <button class="btn btn-sm btn-success" id="u-save">Salvar usuário</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearUserForm()">Limpar</button>
+              </div>
+              <div class="small text-muted mt-1">O armário recebe a lista de autorizados em até 15 s (ou na hora, apertando EN/RST no ESP32).</div>
+            </form>
+
+            <div id="unknown-box"></div>
+
+            <table class="table table-sm app-table mt-3">
+              <thead><tr><th>Nome</th><th>UID</th><th>Acesso</th><th></th></tr></thead>
+              <tbody id="users-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ferramentas -->
+        <div class="col-xl-6">
+          <div class="panel">
+            <div class="panel-head"><h2>Ferramentas</h2></div>
+            <p class="hint"><b>Salvar</b> corrige nome/limites da ferramenta atual (vale para todo o histórico dela). <b>Trocar</b> é para quando outra ferramenta física passa a ocupar a posição: a antiga sai com o histórico preservado e a nova começa do zero. <b>Slot</b> desativa a posição (ex.: sensor com defeito): o armário para de ler o sensor dela.</p>
+            <table class="table table-sm app-table align-middle">
+              <thead><tr><th>Pos.</th><th>Nome</th><th>Máx. empr.</th><th>Máx. min</th><th>Slot</th><th></th></tr></thead>
+              <tbody id="tools-table"></tbody>
+            </table>
+            <div id="old-tools"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- modal genérico (trocar ferramenta / confirmar manutenção) -->
+<div class="modal fade" id="app-modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="modal-form">
+      <div class="modal-header"><h5 class="modal-title" id="modal-title"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-primary" id="modal-ok">Confirmar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts"></div>
+
+<script src="/static/vendor/bootstrap.bundle.min.js"></script>
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/app.js?v=1512b"></script>
+</body>
+</html>

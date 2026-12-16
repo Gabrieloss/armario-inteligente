@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 640" width="1400" height="640"><defs><marker id="a141311" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141311"/></marker><marker id="a5E584F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5E584F"/></marker><marker id="aA8461A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A8461A"/></marker><marker id="a7A7266" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A7266"/></marker><marker id="aA8461A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A8461A"/></marker><marker id="aC9C1B3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C9C1B3"/></marker></defs><rect width="1400" height="640" fill="#fff"/><rect x="70" y="250" width="250" height="110" rx="2" fill="#141311" stroke="#141311" stroke-width="2"/>
+<text x="195" y="298" font-family="Inter" font-size="24" fill="#fff" font-weight="700" text-anchor="middle">TRANCADO</text>
+<text x="195" y="332" font-family="DejaVu Sans Mono" font-size="17" fill="#fff" font-weight="400" text-anchor="middle">LOCKED</text>
+<rect x="575" y="250" width="250" height="110" rx="2" fill="#5E584F" stroke="#5E584F" stroke-width="2"/>
+<text x="700" y="298" font-family="Inter" font-size="24" fill="#fff" font-weight="700" text-anchor="middle">LIBERADO</text>
+<text x="700" y="332" font-family="DejaVu Sans Mono" font-size="17" fill="#fff" font-weight="400" text-anchor="middle">ACCESS_GRANTED</text>
+<rect x="1080" y="250" width="250" height="110" rx="2" fill="#A8461A" stroke="#A8461A" stroke-width="2"/>
+<text x="1205" y="298" font-family="Inter" font-size="24" fill="#fff" font-weight="700" text-anchor="middle">PORTA ABERTA</text>
+<text x="1205" y="332" font-family="DejaVu Sans Mono" font-size="17" fill="#fff" font-weight="400" text-anchor="middle">DOOR_OPEN</text>
+<circle cx="22" cy="305" r="9" fill="#141311"/>
+<path d="M31 305H66" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a141311)"/>
+<path d="M320 282H571" fill="none" stroke="#5E584F" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a5E584F)"/>
+<text x="447" y="232.0" font-family="Inter" font-size="18" fill="#0F172A" font-weight="700" text-anchor="middle">Cartão autorizado</text>
+<text x="447" y="255.4" font-family="Inter" font-size="18" fill="#0F172A" font-weight="400" text-anchor="middle">destrava, inicia sessão</text>
+<path d="M575 330H324" fill="none" stroke="#7A7266" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a7A7266)"/>
+<text x="447" y="360.0" font-family="Inter" font-size="18" fill="#0F172A" font-weight="700" text-anchor="middle">30 s sem abrir</text>
+<text x="447" y="383.4" font-family="Inter" font-size="18" fill="#0F172A" font-weight="400" text-anchor="middle">ACCESS_EXPIRED, trava</text>
+<path d="M825 305H1076" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aA8461A)"/>
+<text x="950" y="232.0" font-family="Inter" font-size="18" fill="#0F172A" font-weight="700" text-anchor="middle">Hall: porta abriu</text>
+<text x="950" y="255.4" font-family="Inter" font-size="18" fill="#0F172A" font-weight="400" text-anchor="middle">guarda leitura inicial</text>
+<text x="950" y="335" font-family="DejaVu Sans Mono" font-size="17" fill="#7A7266" font-weight="400" text-anchor="middle">DOOR_OPENED</text>
+<path d="M130 250V150H260V246" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aA8461A)"/>
+<text x="195" y="96.0" font-family="Inter" font-size="18" fill="#0F172A" font-weight="700" text-anchor="middle">Cartão não autorizado</text>
+<text x="195" y="119.4" font-family="Inter" font-size="18" fill="#0F172A" font-weight="400" text-anchor="middle">ACCESS_DENIED, bipe longo</text>
+<path d="M1140 250V150H1270V246" fill="none" stroke="#A8461A" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aA8461A)"/>
+<text x="1205" y="74.0" font-family="Inter" font-size="18" fill="#0F172A" font-weight="700" text-anchor="middle">Aberta há mais de 60 s</text>
+<text x="1205" y="97.4" font-family="Inter" font-size="18" fill="#0F172A" font-weight="400" text-anchor="middle">DOOR_TIMEOUT</text>
+<text x="1205" y="120.80000000000001" font-family="Inter" font-size="18" fill="#0F172A" font-weight="400" text-anchor="middle">buzzer e LEDs até fechar</text>
+<path d="M1205 360V480H195V364" fill="none" stroke="#141311" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a141311)"/>
+<text x="700" y="512.0" font-family="Inter" font-size="18" fill="#0F172A" font-weight="700" text-anchor="middle">Hall: porta fechou</text>
+<text x="700" y="535.4" font-family="Inter" font-size="18" fill="#0F172A" font-weight="400" text-anchor="middle">compara leitura inicial e final de cada posição</text>
+<text x="700" y="558.8" font-family="Inter" font-size="18" fill="#0F172A" font-weight="400" text-anchor="middle">TOOL_REMOVED ou TOOL_RETURNED por item, DOOR_CLOSED, trava</text></svg>

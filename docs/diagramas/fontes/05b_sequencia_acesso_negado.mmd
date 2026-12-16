@@ -1,0 +1,24 @@
+---
+title: Sequência — acesso negado e falha de rede
+---
+sequenceDiagram
+    autonumber
+    actor X as Usuário não autorizado
+    participant FW as ESP32 (loop)
+    participant Q as Fila de eventos
+    participant NT as ESP32 (tarefa de rede)
+    participant API as API FastAPI
+    participant DB as SQLite
+
+    X->>FW: Aproxima cartão RFID
+    FW->>FW: UID não está na lista local
+    Note over FW: Porta permanece trancada
+    FW->>Q: ACCESS_DENIED (uid apresentado, sem sessão)
+
+    NT->>API: POST /api/events
+    API--xNT: Sem resposta (Wi-Fi/API fora)
+    Note over NT,Q: Evento continua na fila, nova tentativa a cada 3 s.<br/>O loop principal segue funcionando normalmente.
+    NT->>API: POST /api/events (reenvio, mesmo event_id)
+    API->>DB: INSERT evento (user_id nulo, uid guardado)
+    API-->>NT: 200 OK
+    NT->>Q: Remove da fila
